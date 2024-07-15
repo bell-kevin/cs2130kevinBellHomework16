@@ -1,30 +1,36 @@
-/* This is a Java program to read in strings and count the number of 
- * occurrences of each letter of the alphabet. Strings are read as long 
- * as the input is at least one character.
- */
+/* 
+Kevin Bell
+10 - Homework - Using characters to index arrays
+CS 2130
+Dr. Mark Huson
+File: CountChars.java
+
+This is a Java program to read in strings and count the number of 
+occurrences of each letter of the alphabet. Strings are read as long 
+as the input is at least one character.
+*/
 
  import java.util.*;
 
  public class CountChars {
- 
+  
  public static void main(String args[]) {
 	 String theInput;
 	 int[] charCount = new int[26]; // count array auto initialized to zeros
 	 
-	 Scanner in = new Scanner(System.in);  // instantiate a scanner
-	 
-	 do {
-		 System.out.print("\nPlease enter a string, press return to stop: ");
-		 theInput = in.nextLine(); // get a line of input and store in a string
-		 countChar(charCount, theInput.toUpperCase());  // count the characters
-	 } while(theInput.length() > 0);
+	 try (Scanner in = new Scanner(System.in)) {  // instantiate a scanner
+		 do {
+			 System.out.print("\nPlease enter a string, press return to stop: ");
+			 theInput = in.nextLine(); // get a line of input and store in a string
+			 countChar(charCount, theInput.toUpperCase());  // count the characters
+		 } while(theInput.length() > 0);
+	 }
 	 
 	 System.out.println();  // print a blank line
 	 outputCount(charCount);
 	 System.out.println();
-	 
  }
- 
+  
  public static void countChar(int counts[], String aString) {
  // this function takes an array of character counts and a string and 
  // counts the number of each letter occurrence
@@ -35,8 +41,8 @@
 			 counts[(int) aString.charAt(i) - 'A']++;
 	 }
  } // end of function countChar
- 
- 
+  
+  
  public static void outputCount(int counts[]) {
  // This function prints the character count to the screen
 	 char i; // loop control variable
@@ -49,5 +55,5 @@
 	 }
 	 System.out.println();
  }  // end of function outputCount
- 
+  
  } // end of the class
